@@ -1,0 +1,47 @@
+/* R21 — updated Adobe exports. Full-bleed backgrounds, independently scaled content. */
+.r21 {margin:0;background:#202837;overflow-x:hidden}
+.r21 main{padding:0;margin:0;width:100%;max-width:none}
+.r21 header{position:sticky;top:0;z-index:50;background:#141b24;min-height:74px;padding:0 5.5%;gap:16px}
+.r21 header .logo{width:125px;height:74px;object-fit:contain;display:block}
+.r21 nav{font-size:15px;gap:23px}
+.r21 section{margin:0;border:0;box-sizing:border-box}
+.r21-banner{width:100%;padding:0;background:#202837;line-height:0;overflow:hidden}
+.r21-banner img{display:block;width:100%;height:auto;vertical-align:top;margin:0;border:0}
+.r21-panel{width:100%;padding:12px 0;line-height:0;overflow:hidden}
+.r21-panel img{display:block;width:auto;height:auto;max-width:min(100%,1180px);margin:0 auto;vertical-align:top}
+.r21-dark{background:#202837;color:#fff}
+.r21 .paper7{background-color:#fff;background-image:url('img/r21/watermark.png');background-size:min(42vw,760px) auto;background-position:right 6vw center;background-attachment:fixed;background-repeat:no-repeat}
+.r21.blog16 .paper7{background-size:min(34vw,620px) auto}
+.r21-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;column-gap:clamp(28px,5vw,90px);padding:clamp(30px,4vw,62px) max(6vw,calc((100vw - 1120px)/2));min-height:0;overflow:hidden}
+.r21-copy,.r21-art{min-width:0;display:flex;align-items:center;justify-content:center;line-height:0}
+.r21-copy img,.r21-art img{display:block;width:auto;max-width:100%;height:auto;margin:0;object-fit:contain}
+.r21-copy img{max-width:min(100%,445px)}
+.r21-copy a{display:block;max-width:100%}
+.r21-art img{max-width:min(100%,500px);max-height:410px}
+.r21-right .r21-art{grid-column:1;grid-row:1}
+.r21-right .r21-copy{grid-column:2;grid-row:1}
+.r21-blogsplit .r21-copy img{max-width:min(100%,410px)}
+.r21-blogsplit .r21-art img{max-width:min(100%,460px);max-height:390px}
+.r21-rotor{position:relative;width:min(100%,460px);line-height:0}
+.r21-rotor img{width:100%;max-width:none;max-height:none}
+.r21-rotor .r21-floating{position:absolute;inset:0;animation:r21float 4s ease-in-out infinite}
+@keyframes r21float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.r21-gallery{padding:22px 6%}
+.r21-gallery>div{position:relative;width:min(100%,850px);margin:auto;line-height:0}
+.r21-gallery img{display:block;width:100%;height:auto}
+.r21-gallery a{position:absolute;top:0;bottom:0;width:50%;display:block}
+.r21-gallery a:first-of-type{left:0}.r21-gallery a:last-of-type{right:0}
+.r21-gallery a:focus-visible{outline:3px solid #3498db;outline-offset:-3px}
+.r21-clients{padding-top:32px;line-height:0}
+.r21-clients img{display:block;width:min(85%,1050px);height:auto;margin:0 auto 25px}
+.r21-clients .r21-conveyor{width:100%;max-width:none;margin:0}
+.r21 .footer7{padding:0;margin:0;line-height:0}.r21 .footer7 img{display:block;margin:0;width:100%}
+.r21 .blog-list{padding:25px max(5vw,calc((100vw - 940px)/2)) 48px}
+.r21 .blog-list-heading{padding:0;background:#141b24;line-height:0}
+.r21 .blog-list-heading img{display:block;width:100%;height:auto}
+.r21 .blog-grid{max-width:940px;gap:22px}
+.r21 .blog-filters{justify-content:center}
+.r21-archive{padding:65px 7%;text-align:center;color:#202837}
+@media(max-width:800px){.r21 header{padding:8px 4%;min-height:64px}.r21 header .logo{width:100px;height:55px}.r21 nav{font-size:14px;gap:12px}.r21-split{padding:26px 6%;gap:22px}.r21 .paper7{background-size:60vw auto;background-attachment:scroll}.r21-panel{padding:8px 0}}
+@media(max-width:600px){.r21-split{display:flex;flex-direction:column;padding:24px 6%;gap:20px}.r21-copy,.r21-art{width:100%}.r21-art img,.r21-blogsplit .r21-art img{max-width:min(100%,340px);max-height:300px}.r21-copy img,.r21-blogsplit .r21-copy img{max-width:min(100%,410px)}.r21-rotor{width:min(100%,320px)}.r21-rotor img{max-width:none;max-height:none}.r21 .blog-list{padding:20px 5% 34px}.r21 .blog-grid{grid-template-columns:1fr;max-width:460px}.r21-gallery{padding:14px 5%}.r21-clients img{width:90%}.r21-clients .r21-conveyor{width:100%}}
+@media(prefers-reduced-motion:reduce){.r21-rotor .r21-floating{animation:none}}

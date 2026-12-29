@@ -1,0 +1,95 @@
+/* WP Design — Revisión 25: panoramic banners and compact technical layouts.
+   The original artwork is never stretched or edited. */
+.r21 .r25-banner {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1920 / var(--r25-banner-height,450);
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+  line-height: 0;
+}
+.r21 .r25-banner > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  display: block;
+  margin: 0;
+  object-fit: cover;
+  object-position: 50% var(--r25-banner-position,50%);
+}
+/* Technical composites are scaled as a unit: title, copy, and artwork stay
+   in their original arrangement, and the source crops remain unchanged. */
+.r21 .r25-composite .r23-desktop-art {
+  max-width: 1180px;
+}
+.r21 .r25-composite {
+  padding-block: clamp(24px,2.8vw,44px);
+}
+.r21 .r25-plain-compact > img {
+  max-width: min(100%,1060px);
+}
+.r21 .r25-plain-compact {
+  padding-block: clamp(24px,2.8vw,44px);
+}
+/* Match the R24 cell and assembly layouts, with smaller portrait artwork.
+   285px wide on desktop instead of the former ~370px. */
+.r21 .r25-portrait-grid {
+  max-width: 1080px;
+  grid-template-columns: minmax(0,1.4fr) minmax(0,1fr);
+  gap: clamp(26px,4vw,60px);
+  align-items: center;
+}
+.r21 .r25-portrait-panel {
+  padding: clamp(30px,3vw,48px) 6%;
+}
+.r21 .r25-portrait-grid + .r25-portrait-grid {
+  margin-top: clamp(36px,4vw,64px);
+}
+.r21 .r25-portrait-grid .r24-copy h2 {
+  font-size: clamp(27px,2.15vw,36px);
+}
+/* Give all explanatory white sections a slightly more measured footprint,
+   retaining the established 18px live paragraph typography. */
+.r21 .r23-split {
+  padding-block: clamp(30px,3.7vw,59px);
+  column-gap: clamp(28px,4vw,72px);
+}
+.r21 .r23-split .r21-art .r23-frame { max-width: min(100%,480px); }
+.r21 .r23-split .r23-rotor { max-width: min(100%,450px); }
+/* Blog article artwork remains readable; reduce vertical whitespace rather
+   than making the already small baked-in captions smaller. */
+.r21 .r21-blogsplit {
+  padding-block: clamp(24px,3vw,48px);
+}
+.r21 .r21-blogsplit .r21-art img {
+  max-height: 350px;
+}
+@media (max-width: 800px) {
+  .r21 .r23-split { padding: 28px 5%; gap: 25px; }
+  .r21 .r25-portrait-grid { gap: 25px; }
+}
+@media (max-width: 600px) {
+  /* Use the same full-width proportional crop on phones, never cutting the
+     sides of the embedded titles. Keep native text readable and stack art. */
+  .r21 .r25-portrait-grid { grid-template-columns: 1fr; gap: 20px; }
+  .r21 .r25-portrait-grid > .r23-frame { max-width: 285px; }
+  .r21 .r25-portrait-grid .r24-copy h2 { font-size: 28px; }
+  .r21 .r23-split { padding: 26px 6%; gap: 22px; }
+  .r21 .r23-split .r21-art .r23-frame { max-width: 340px; }
+  .r21 .r23-home-auto .r21-art .r23-frame { max-width: 260px; }
+  .r21 .r23-split .r23-rotor { max-width: min(100%,340px); }
+  .r21 .r21-blogsplit .r21-art img { max-height: 300px; }
+  .r21 .r25-composite { padding-block: 28px; }
+}
+
+/* Ajuste puntual de Nosotros: centra el logotipo y sus franjas en la
+   columna izquierda, sin cambiar la escala ni la composición móvil. */
+@media (min-width: 601px) {
+  .r21 .r23-nos-who .r21-art { justify-content: center; }
+  .r21 .r23-nos-who .r21-art .r23-frame { margin-inline: auto; }
+}
