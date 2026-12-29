@@ -1,0 +1,149 @@
+/* WP Design — Revisión 24. Original artwork retained, live copy and buttons. */
+@font-face {
+  font-family: 'WP Bebas';
+  src: url('fonts/BebasNeue_400Regular.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+.r21 {
+  --r24-blue: #283498;
+  --r24-body: 18px;
+  --r24-heading: clamp(28px,2.35vw,40px);
+}
+/* A 1920 × 450 panoramic viewport using the original, unaltered photo.
+   Crop only vertically, with the entire title and subtitle in view. */
+.r21 .r24-hero {
+  aspect-ratio: 1920 / 450;
+  background: #000;
+  overflow: hidden;
+}
+.r21 .r24-hero > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 65%;
+}
+.r21 .r24-copy {
+  width: min(100%, 610px);
+  margin-inline: auto;
+  line-height: 1.48;
+  color: #141b24;
+  text-align: left;
+  font-family: 'Aktiv Grotesk', Arial, sans-serif;
+  cursor: auto;
+}
+.r21 .r24-copy h2,
+.r21 .home-blog-entry h2 {
+  font-family: 'Aktiv Grotesk', Arial, sans-serif;
+  font-size: var(--r24-heading);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -.025em;
+  color: var(--r24-blue);
+  margin: 0 0 14px;
+}
+.r21 .r24-copy.r24-title-black h2 { color: #141b24; }
+.r21 .r24-copy p,
+.r21 .home-blog-entry p,
+.r21 .r24-cta p {
+  font-family: 'Aktiv Grotesk', Arial, sans-serif;
+  font-size: var(--r24-body);
+  line-height: 1.48;
+  margin: 0 0 12px;
+}
+.r21 .r24-copy p { text-align: left; }
+.r21 .r24-copy strong {
+  font-family: inherit;
+  font-weight: 700;
+  color: var(--r24-blue);
+}
+.r21 .r24-copy .r24-button,
+.r21 .r24-button {
+  display: inline-flex;
+  max-width: 100%;
+  width: auto;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 19px;
+  min-height: 46px;
+  border-radius: 12px;
+  margin-top: 6px;
+  background: var(--r24-blue);
+  color: #fff;
+  font: 700 16px/1.2 'Aktiv Grotesk', Arial, sans-serif;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+@media (hover: hover) {
+  .r21 .r24-button:hover {
+    background: #3445b5;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px #0b112733;
+  }
+}
+.r21 .r24-button:focus-visible {
+  outline: 3px solid #45a5db;
+  outline-offset: 4px;
+}
+.r21 .r24-button:active { transform: translateY(0); }
+/* Keep the original imagery static; only the call-to-action moves. */
+.r21 .r23-home .r21-art,
+.r21 .r23-home .r21-art .r23-frame { cursor: auto; transform: none; filter: none; }
+.r21 .r24-dark-grid {
+  display: grid;
+  grid-template-columns: minmax(0,1.2fr) minmax(0,1fr);
+  max-width: 1200px;
+  gap: clamp(28px,4vw,64px);
+  margin-inline: auto;
+  align-items: center;
+}
+.r21 .r24-dark-grid .r24-copy { color: #f4f6f9; }
+.r21 .r24-dark-grid .r24-copy h2 { color: #95a5bb; }
+.r21 .r24-compact-panel { padding-block: clamp(26px,3.2vw,48px); }
+.r21 .home-blog-entry h2 { color: #fff; }
+.r21 .r24-cta {
+  background: #202837;
+  color: #fff;
+  text-align: center;
+  padding: clamp(30px,3.2vw,52px) 6%;
+  line-height: 1.4;
+}
+.r21 .r24-cta h2 {
+  font-family: 'WP Bebas', 'Bebas Neue', Impact, sans-serif;
+  font-size: clamp(35px,3.3vw,62px);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 1;
+  margin: 0 0 12px;
+}
+.r21 .r24-cta p { max-width: 650px; margin: 0 auto 12px; }
+.r21 .r24-cta p span { color: #ffad00; }
+.r21 .r24-cta .r24-button { min-width: 210px; }
+/* Equal text scale for the native paragraphs across the site. */
+@media (max-width: 800px) {
+  .r21 { --r24-body: 17px; --r24-heading: clamp(26px,4vw,32px); }
+}
+@media (max-width: 600px) {
+  .r21 { --r24-body: 16px; --r24-heading: 28px; }
+  .r21 .r24-hero { aspect-ratio: 1920 / 500; }
+  .r21 .r24-dark-grid { grid-template-columns: 1fr; gap: 24px; }
+  .r21 .r24-dark-grid .r23-frame { max-width: 400px; }
+  .r21 .r24-cta { padding: 38px max(6%, 24px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .r21 .r24-button { transition: none; }
+  .r21 .r24-button:hover { transform: none; }
+}
+/* Blog cards keep their links, but their photographs do not shift on hover. */
+.r21 .blog-card-image:hover { transform: none; }
+.r21 .blog-more,
+.r21 .blog-return a { font-size: 16px; font-weight: 700; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .r21 .blog-more,
+  .r21 .blog-return a { transition: background-color .2s ease, transform .2s ease; }
+  .r21 .blog-more:hover,
+  .r21 .blog-return a:hover { transform: translateY(-3px); }
+}

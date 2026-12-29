@@ -1,0 +1,63 @@
+/* WP Design — Revisión 26: finalización visual y contacto. */
+/* La imagen original ya tiene una transparencia máxima de 25/255.
+   Se eleva la opacidad de la capa de .72 a 1 sin oscurecer los fondos azules. */
+.r21 {
+  --r22-watermark-opacity: 1;
+}
+/* Las tarjetas visibles, no los lienzos de exportación, tienen un ancho
+   equivalente. Cinco etapas son 5/6 del ancho de seis etapas. */
+.r21 .r26-process {
+  padding: clamp(28px,3.3vw,52px) 5%;
+  line-height: normal;
+  overflow: hidden;
+}
+.r21 .r26-process-scroll {
+  width: 100%;
+  max-width: var(--r26-width,1200px);
+  margin-inline: auto;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 0 6px;
+  scrollbar-width: auto;
+  scrollbar-color: #8c9eb8 transparent;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: 8px;
+}
+.r21 .r26-process-scroll > .r23-frame {
+  width: 100%;
+  min-width: var(--r26-min-width,1080px);
+  max-width: var(--r26-width,1200px);
+}
+.r21 .r26-process-scroll + .r26-process-scroll {
+  margin-top: clamp(22px,2.3vw,38px);
+}
+.r21 .r26-process-scroll:focus-visible {
+  outline: 3px solid #3498db;
+  outline-offset: 2px;
+}
+.r21 .r26-process-hint {
+  display: none;
+  font: 400 14px/1.4 'Aktiv Grotesk',Arial,sans-serif;
+  color: #53627a;
+  margin: 0 auto 12px;
+  max-width: 1200px;
+  text-align: left;
+}
+.r21 .r21-dark.r26-process .r26-process-hint { color: #c4cedb; }
+/* All pages use the approved home call-to-action, with real interactive text. */
+.r21 main > .r24-cta {
+  background: #202837;
+  border: 0;
+}
+@media (max-width: 1200px) {
+  .r21 .r26-process-hint { display: block; }
+}
+@media (max-width: 600px) {
+  .r21 .r26-process { padding: 26px 5%; }
+  .r21 .r26-process-scroll + .r26-process-scroll { margin-top: 22px; }
+  .r21 .r24-cta {
+    padding: 34px 6% 38px;
+  }
+  .r21 .r24-cta .r24-button { min-width: min(210px,100%); }
+}

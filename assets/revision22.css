@@ -1,0 +1,99 @@
+/* R22 — únicamente marca de agua y accesos flotantes de contacto. */
+.r21 {
+  --r22-watermark-opacity: .72;
+  --r22-watermark-width: min(42vw, 690px);
+  --r22-watermark-right: 5vw;
+  --r22-watermark-bottom: max(12vh, 120px);
+}
+
+/* El logo es el recurso original de R21 (ya tiene transparencia).
+   La capa está fija respecto a la ventana y recortada por su sección;
+   no ocupa espacio, no cubre textos ni imágenes y no intercepta clics. */
+.r21 main > .paper7 {
+  background-image: none;
+}
+.r21 main > .paper7,
+.r21 main > .r21-dark,
+.r21 main > .home-blog-entry,
+.r21 main > .blog-return {
+  position: relative;
+  isolation: isolate;
+  clip-path: inset(0);
+}
+.r21 main > .paper7::before,
+.r21 main > .r21-dark::before,
+.r21 main > .home-blog-entry::before,
+.r21 main > .blog-return::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("img/r21/watermark.png") right var(--r22-watermark-right) bottom var(--r22-watermark-bottom) / var(--r22-watermark-width) auto no-repeat;
+  opacity: var(--r22-watermark-opacity);
+}
+
+/* Accesos por encima del contenido, incluidos encabezado y pie. */
+.r22-contact {
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+.r22-contact .r22-contact-button {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 54px;
+  height: 54px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #ffffff66;
+  border-radius: 50%;
+  background: #263497;
+  color: white;
+  text-decoration: none;
+  box-shadow: 0 3px 12px #0004;
+  cursor: pointer;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.r22-contact .r22-whatsapp { background: #25d366; }
+.r22-contact .r22-contact-button img {
+  display: block;
+  width: 29px;
+  height: 29px;
+  object-fit: contain;
+  margin: 0;
+}
+.r22-contact .r22-contact-button:focus-visible {
+  outline: 3px solid #3498db;
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .r22-contact .r22-contact-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 16px #0006;
+  }
+}
+@media (max-width: 800px) {
+  .r21 {
+    --r22-watermark-width: min(65vw, 440px);
+    --r22-watermark-right: 4vw;
+    --r22-watermark-bottom: max(16vh, 130px);
+  }
+  .r22-contact {
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    gap: 9px;
+  }
+  .r22-contact .r22-contact-button { width: 48px; height: 48px; }
+  .r22-contact .r22-contact-button img { width: 26px; height: 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .r22-contact .r22-contact-button { transition: none; }
+  .r22-contact .r22-contact-button:hover { transform: none; }
+}

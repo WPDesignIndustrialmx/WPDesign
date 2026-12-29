@@ -1,0 +1,28 @@
+/* R9: position-only adjustment, using R7 canvas geometry */
+.split8 {container-type:inline-size;position:relative;display:block;}
+.stage9 {position:relative;width:100%;max-width:1440px;margin:0 auto;}
+.stage9 .split-text8,.stage9 .split-art8 {position:absolute;padding:0;min-width:0;}
+.stage9 .split-text8 img,.stage9 .split-art8 img {display:block;width:100%;max-width:none;height:auto;max-height:none;margin:0;}
+/* Keep the original size of the homepage artwork, only move the text on desktop. */
+@media(min-width:1000px){.clean-home .intro-maquinados .intro-copy{transform:translateX(clamp(0px,3vw,55px));}}
+.intro-maquinados .intro-art img{mix-blend-mode:normal;}
+
+/* R14: only cabinet illustration and feature strip increase in scale. */
+.art7.features14 > img {max-width:1584px;width:100%;height:auto;}
+.clean-home nav .back14,.new-secondary nav .back14 {white-space:nowrap;flex-shrink:0;}
+@media(max-width:560px){.clean-home nav,.new-secondary nav{flex-wrap:wrap;justify-content:flex-start;gap:8px 14px;}}
+
+/* R15: typography only; preserve artwork dimensions and alignment. */
+.clean-home .intro-copy p{font-size:clamp(16.5px,1.20vw,21px)}
+.clean-home .intro-copy h2{font-size:clamp(32px,3.35vw,60px)}
+.layout-nos-02 .stage9 .split-text8{width:37.239583% !important;left:60.312500% !important;top:7.024030% !important;}
+.layout-nos-03 .stage9 .split-text8{width:36.265625% !important;left:2.656250% !important;top:19.843750% !important;}
+.layout-maq-02 .stage9 .split-text8{width:32.793750% !important;left:4.218750% !important;top:31.545455% !important;}
+.layout-maq-03 .stage9 .split-text8{width:29.032226% !important;left:68.311524% !important;top:0.000000% !important;}
+.layout-serv-05 .stage9 .split-text8{width:38.418750% !important;left:2.968750% !important;top:19.209040% !important;}
+.layout-auto-02 .stage9 .split-text8{width:34.403915% !important;left:4.479167% !important;top:0.000000% !important;}
+.layout-auto-03 .stage9 .split-text8{width:38.418750% !important;left:58.508333% !important;top:14.285714% !important;}
+.layout-maq-09 .stage9 .split-text8{width:31.854167% !important;left:66.375000% !important;top:22.277847% !important;}
+.layout-maq-10 .stage9 .split-text8{width:32.255208% !important;left:3.072917% !important;top:19.817073% !important;}
+.layout-serv-16 .stage9 .split-text8{width:31.176563% !important;left:65.503125% !important;top:25.065617% !important;}
+.layout-serv-20 .stage9 .split-text8{width:46.518750% !important;left:1.822917% !important;top:23.163842% !important;}

@@ -1,0 +1,15 @@
+/* Applies only to secondary pages; approved home unchanged. */
+.pdf-layout{width:100%;max-width:none;margin:0;padding:0;background:#1f2837}.pdf-block{margin:0;padding:0;border:0;line-height:0;overflow:hidden}.pdf-block img{display:block;width:100%;height:auto;max-width:none;margin:0;border:0}.pdf-layout .section-banner{margin:0}.pdf-layout + footer{background:#1f2837}
+
+/* Revision 6: fixed, subtle brand watermark, white sections only. */
+.new-intro,.new-secondary .about-simple,.pdf-block.watermark-paper {
+ background-color:#fff;
+ background-image:url('img/logo-watermark.png');
+ background-repeat:no-repeat;
+ background-position:right 3vw center;
+ background-size:min(65vw,1250px) auto;
+ background-attachment:fixed;
+ isolation:isolate;
+}
+.new-intro .intro-art img,.pdf-block.watermark-paper img {mix-blend-mode:multiply;}
+@media(max-width:700px){.new-intro,.new-secondary .about-simple,.pdf-block.watermark-paper {background-size:85vw auto;background-position:right 2vw center;}}

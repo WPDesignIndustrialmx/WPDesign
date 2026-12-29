@@ -1,0 +1,257 @@
+/* Revisión 23: acabados limpios, diseños nuevos y marca de agua sólo en blanco. */
+.r21 {
+  background: #fff;
+  --r23-dark: #202837;
+  --r23-ink: #141b24;
+}
+/* Una sola capa fija detrás de todo el contenido. Las secciones oscuras
+   son opacas, por lo que nunca se muestra sobre fondos azules o negros. */
+.r21::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: url("img/r21/watermark.png") right var(--r22-watermark-right) bottom var(--r22-watermark-bottom) / var(--r22-watermark-width) auto no-repeat;
+  opacity: var(--r22-watermark-opacity);
+}
+.r21 main {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+.r21 main > .paper7,
+.r21 main > .r21-dark,
+.r21 main > .home-blog-entry,
+.r21 main > .blog-return {
+  clip-path: none;
+  isolation: auto;
+  border: 0;
+  box-shadow: none;
+}
+.r21 main > .paper7 {
+  background: transparent;
+}
+.r21 main > .paper7::before,
+.r21 main > .r21-dark::before,
+.r21 main > .home-blog-entry::before,
+.r21 main > .blog-return::before {
+  content: none;
+  display: none;
+}
+.r21 .r21-dark,
+.r21 .home-blog-entry,
+.r21 .blog-return,
+.r21 .r21-banner {
+  background: var(--r23-dark);
+}
+.r21 .r21-dark.r23-machining-alt { background: #212a38; }
+.r21 section { border: 0; outline: 0; margin: 0; }
+.r21 main > .paper7 + .paper7 { border-top: none; }
+.r21 header {
+  background: #000;
+  min-height: 82px;
+  padding-block: 7px;
+}
+/* Original logo; crop the reflection via layout, not by editing the graphic. */
+.r21 .r23-logo-crop {
+  width: 150px;
+  aspect-ratio: 664 / 315;
+  position: relative;
+  display: block;
+  flex: 0 0 auto;
+  overflow: hidden;
+  line-height: 0;
+}
+.r21 .r23-logo-crop > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  object-fit: unset;
+  position: absolute;
+  inset: 0 auto auto 0;
+  margin: 0;
+}
+/* Frames show a content crop of the original PNG exported by WP Design,
+   without raster editing, text retyping, or changes to the original file. */
+.r21 .r23-frame {
+  position: relative;
+  display: block;
+  width: min(100%,var(--display-width, 100%));
+  aspect-ratio: var(--fw) / var(--fh);
+  margin-inline: auto;
+  line-height: 0;
+  overflow: hidden;
+  flex: 0 0 auto;
+}
+.r21 .r23-frame > img {
+  position: absolute;
+  display: block;
+  width: var(--iw);
+  height: auto;
+  max-width: none;
+  max-height: none;
+  object-fit: unset;
+  left: var(--ix);
+  top: var(--iy);
+  margin: 0;
+}
+.r21 .r23-split {
+  padding: clamp(34px, 4.5vw, 72px) max(6vw, calc((100vw - 1350px)/2));
+  column-gap: clamp(32px, 5vw, 88px);
+  overflow: visible;
+}
+.r21 .r23-split .r21-copy,
+.r21 .r23-split .r21-art {
+  min-width: 0;
+  width: 100%;
+}
+.r21 .r23-split .r21-copy .r23-copy-link,
+.r21 .r23-split .r21-art .r23-art-link {
+  width: 100%;
+  display: block;
+  max-width: none;
+  text-decoration: none;
+  border-radius: 2px;
+}
+.r21 .r23-home {
+  column-gap: clamp(25px,4vw,75px);
+  padding-inline: max(6vw, calc((100vw - 1320px)/2));
+}
+.r21 .r23-home-auto {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+}
+.r21 .r23-art-link .r23-frame {
+  transition: transform .24s ease, filter .24s ease;
+}
+@media (hover:hover) {
+  .r21 .r23-art-link:hover .r23-frame {
+    transform: translateY(-5px) scale(1.035);
+    filter: drop-shadow(0 8px 9px #141b2422);
+  }
+}
+.r21 .r23-art-link:focus-visible,
+.r21 .r23-copy-link:focus-visible {
+  outline: 3px solid #3498db;
+  outline-offset: 5px;
+}
+.r21 .r23-art-link:focus-visible .r23-frame,
+.r21 .r23-art-link:active .r23-frame { transform: translateY(-3px) scale(1.025); }
+.r21 .r23-nos-who {
+  padding-left: 0;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+}
+.r21 .r23-nos-who .r21-art { justify-content: flex-start; }
+.r21 .r23-nos-who .r21-art .r23-frame { margin-left: 0; }
+/* Continuous geometric yellow rollers matching the original; the disk is
+   a separate transparent image so its movement reveals no patches. */
+.r21 .r23-rotor {
+  width: min(100%, 500px);
+  aspect-ratio: 478 / 362;
+}
+.r23-rollers { position: absolute; inset: 0; }
+.r23-rollers span {
+  position: absolute;
+  display: block;
+  height: 16.1%;
+  border-radius: 999px;
+  background: linear-gradient(90deg,#ffad00,#ffb000);
+  transform: rotate(21.8deg);
+}
+/* Absolute origin as a percentage of each strip, matching its round cap. */
+.r23-rollers span:nth-child(1) { left: 15.27%; top: 0; width: 90.4%; transform-origin: 6.72% 50%; }
+.r23-rollers span:nth-child(2) { left: 7.11%; top: 24.31%; width: 88.3%; transform-origin: 6.87% 50%; }
+.r23-rollers span:nth-child(3) { left: 0; top: 48.9%; width: 82%; transform-origin: 7.39% 50%; }
+.r21 .r23-rotor .r21-floating {
+  width: 100%;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  position: absolute;
+  inset: 0;
+  animation: r23-disk 4.5s ease-in-out infinite;
+}
+@keyframes r23-disk {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+/* Cropping away the empty edges of original designs avoids artificial
+   white seams, and scales the actual content rather than the canvas. */
+.r21 .r23-panel {
+  padding: clamp(23px, 3.4vw, 52px) 5%;
+  overflow: hidden;
+}
+.r21 .r23-auto-panel { padding-block: clamp(26px,3.5vw,52px); }
+.r21 .r23-mobile-art { display: none; }
+.r21 .r23-program-banner .r23-frame { width: 100%; }
+.r21 .r23-program-flow { padding-block: clamp(34px, 5vw, 76px); }
+.r21 .r23-program-flow .r23-scroll + .r23-scroll { margin-top: clamp(16px, 4vw, 52px); }
+.r21 .r23-program-features { padding: 0; }
+.r21 .r23-program-features .r23-frame { width: min(100%,1450px); }
+.r21 .r23-scroll:focus-visible { outline: 3px solid #3498db; outline-offset: 2px; }
+.r21 .r23-footer {
+  background: #000;
+  position: relative;
+  z-index: 1;
+  padding: clamp(25px,3vw,43px) max(7vw,calc((100vw - 1400px)/2));
+  color: white;
+  line-height: 1.5;
+}
+.r23-footer-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, .65fr) minmax(0, 1fr);
+  column-gap: 32px;
+  align-items: center;
+}
+.r23-footer-contact, .r23-footer-nav, .r23-footer-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.r23-footer-contact h2 {
+  color: white;
+  font-family: 'Bebas Neue', 'Arial Narrow', Arial, sans-serif;
+  font-size: 25px;
+  text-transform: uppercase;
+  line-height: 1.2;
+  margin: 0 0 5px;
+}
+.r23-footer-contact a, .r23-footer-nav a { color: #fff; font-size: 16px; overflow-wrap: anywhere; }
+.r23-footer a:hover { color: #3c9fd9; }
+.r23-footer-brand { align-items: flex-end; }
+.r23-footer-brand p { margin: 0; font-size: 16px; text-align: right; }
+.r21 .r23-footer-brand .r23-logo-crop { width: 115px; }
+@media (max-width: 800px) {
+  .r21 header { min-height: 70px; padding: 8px 4%; }
+  .r21 header .r23-logo-crop { width: 122px; }
+  .r21 .r23-split { padding: 28px 5%; gap: 25px; }
+  .r21 .r23-nos-who { padding-left: 0; }
+  .r21 .r23-panel { padding: 28px 5%; }
+  .r21 .r23-program-banner,.r21 .r23-program-features { padding: 0; }
+  .r23-footer-inner { grid-template-columns: minmax(0, 1fr) minmax(0, .7fr); gap: 24px; }
+  .r23-footer-brand { grid-column: 2; grid-row: 1 / span 2; }
+  .r23-footer-nav { flex-direction: row; flex-wrap: wrap; gap: 18px; }
+}
+@media (max-width: 600px) {
+  .r21 .r23-split { display: flex; flex-direction: column; gap: 24px; padding: 30px 6%; }
+  .r21 .r23-nos-who .r21-art .r23-frame { margin-inline: auto; }
+  .r21 .r23-split .r21-art .r23-frame { max-width: 340px; }
+  .r21 .r23-home-auto .r21-art .r23-frame { max-width: 260px; }
+  .r21 .r23-rotor { max-width: min(100%,340px); }
+  .r21 .r23-desktop-art { display: none; }
+  .r21 .r23-mobile-art { display: grid; gap: 16px; }
+  .r21 .r23-scroll { overflow-x: auto; padding-bottom: 5px; }
+  .r21 .r23-scroll .r23-frame { min-width: 720px; }
+  .r21 .r23-footer { padding: 28px 74px 28px 6%; }
+  .r23-footer-inner { display: flex; flex-direction: column; align-items: flex-start; gap: 21px; }
+  .r23-footer-brand { align-items: flex-start; }
+  .r23-footer-brand p { text-align: left; }
+  .r23-footer-contact a { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .r21 .r23-rotor .r21-floating { animation: none; }
+  .r21 .r23-art-link .r23-frame { transition: none; transform: none; }
+}
